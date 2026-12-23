@@ -2,7 +2,7 @@
 # build.sh OUT [extra flags]
 O=$1; shift
 F="-Oz -ffast-math -fno-math-errno -fno-exceptions -fno-rtti -fno-asynchronous-unwind-tables -fno-unwind-tables -std=c++17 -fno-stack-protector -fcf-protection=none -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 -fno-pie -fno-plt -fwhole-program -fno-ident -fno-threadsafe-statics -fmerge-all-constants -fno-align-functions -fno-trapping-math $*"
-link() { g++ t.o -o t.elf -no-pie -nostartfiles -nodefaultlibs -Wl,-T,link.ld -Wl,--as-needed -Wl,-z,norelro,--hash-style=sysv,--build-id=none,--no-eh-frame-hdr,-O1,--sort-common -lGL -lX11 -lm -lc 2> >(grep -v RWX >&2); }
+link() { g++ t.o -o t.elf -no-pie -nostartfiles -nodefaultlibs -Wl,-T,link.ld -Wl,-rpath-link,"$(g++ -print-search-dirs | sed -n 's/^libraries: =//p')" -Wl,--as-needed -Wl,-z,norelro,--hash-style=sysv,--build-id=none,--no-eh-frame-hdr,-O1,--sort-common -lGL -lX11 -lm -lc 2> >(grep -v RWX >&2); }
 [ -n "$PASSES" ] || head -c 300 /dev/zero > imports.bin
 g++ $F -c tiny.cpp -o t.o -w || exit 1
 for pass in ${PASSES:-1 2 3}; do

@@ -8,6 +8,12 @@ Claude Opus 5.6 draws a pelican on a bicycle. It starts as a bad doodle and ends
 
 There are no images, 3D models, or audio files inside. The pelican, the scenery, and the soundtrack are all computed as it runs.
 
+## Play in a browser
+
+Download [`docs/index.html`](docs/index.html), open it in a browser with hardware acceleration, and choose **Play with sound**. The self-contained WebGL 2 player draws the full 82.5-second loop and synthesizes the music locally. It uses fewer samples and can lower the scene resolution to keep up. Press **I** to see the frame rate and resolution.
+
+See the [browser notes](docs/realtime.md) for controls, quality differences, measurements and GitHub Pages setup.
+
 ## About the video
 
 **The video was rendered offline, not captured from the program running live.** Parts of the demo are far too slow for that on the hardware used.
